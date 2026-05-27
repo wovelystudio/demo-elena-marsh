@@ -21,9 +21,9 @@
 
 backend:
   name: github
-  repo: https://demo-elena-marsh.pages.dev/   # ← change this
+  repo: wovelystudio/demo-elena-marsh
   branch: main
-  base_url: https://sveltia-cms-auth.studiowovely.workers.dev/  # ← change this
+  base_url: https://sveltia-cms-auth.studiowovely.workers.dev
 
 # Uncomment this block for local testing only:
 # local_backend: true
