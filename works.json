@@ -1,0 +1,54 @@
+{
+  "hero_image": "",
+  "artist_pfp": "",
+  "works": [
+    {
+      "image": "",
+      "title": "Morning Monstera",
+      "category": "Print design",
+      "description": "A warm botanical study of the monstera deliciosa, painted from life in the studio. Available as a limited-edition A2 print.",
+      "medium": "Gouache on paper",
+      "year": 2024
+    },
+    {
+      "image": "",
+      "title": "Summer Wildflowers",
+      "category": "Wedding stationery",
+      "description": "A loose arrangement of wildflowers created for a summer wedding stationery suite — envelope liners, place cards and menus.",
+      "medium": "Watercolour",
+      "year": 2024
+    },
+    {
+      "image": "",
+      "title": "The Wandering Fern",
+      "category": "Book cover",
+      "description": "Cover illustration for a novel set in the Scottish Highlands. The dark palette reflects the tension between beauty and wilderness.",
+      "medium": "Gouache on paper",
+      "year": 2023
+    },
+    {
+      "image": "",
+      "title": "Night Moths",
+      "category": "Textile design",
+      "description": "A symmetrical moth-and-botanicals pattern designed for a luxury fabric house. Available for licensing.",
+      "medium": "Digital (gouache-based)",
+      "year": 2024
+    },
+    {
+      "image": "",
+      "title": "Forest Floor",
+      "category": "Editorial illustration",
+      "description": "An editorial piece on rewilding — mushrooms, moss and leaf litter rendered with botanical precision.",
+      "medium": "Watercolour",
+      "year": 2023
+    },
+    {
+      "image": "",
+      "title": "Golden Hour Botanicals",
+      "category": "Commission piece",
+      "description": "A private commission featuring pressed botanicals from the client's garden, painted as a wedding anniversary gift.",
+      "medium": "Watercolour & gouache",
+      "year": 2024
+    }
+  ]
+}

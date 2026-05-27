@@ -1,0 +1,118 @@
+# ══════════════════════════════════════════════════════════════
+#  SVELTIA CMS CONFIG — Elena Marsh Portfolio
+#  Docs: https://github.com/sveltia/sveltia-cms
+# ══════════════════════════════════════════════════════════════
+
+# ── BACKEND ────────────────────────────────────────────────────
+# UPDATE THESE two lines for each client before handoff:
+#   repo:     their GitHub username/repo-name
+#   base_url: your deployed sveltia-cms-auth Cloudflare Worker URL
+#
+# One-time auth setup (do once, reuse for every client):
+#   1. Go to github.com/settings/developers → New OAuth App
+#      Homepage: https://their-site.pages.dev
+#      Callback: https://your-auth-worker.workers.dev/callback
+#   2. Deploy sveltia-cms-auth Worker with the CLIENT_ID + CLIENT_SECRET
+#   3. Paste the Worker URL below as base_url
+#
+# For LOCAL TESTING (no OAuth needed):
+#   Comment out the github backend, uncomment local_backend below,
+#   then run: npx @sveltia/cms-backend  (in the project root)
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # ← change this
+  branch: main
+  base_url: https://YOUR-AUTH-WORKER.workers.dev  # ← change this
+
+# Uncomment this block for local testing only:
+# local_backend: true
+
+# ── MEDIA ──────────────────────────────────────────────────────
+# Where uploaded images are saved in the GitHub repo.
+# For client's own repo (root level):
+media_folder: images
+public_folder: images
+
+# If site lives in a subfolder (e.g. inside Wove Studio monorepo for testing):
+# media_folder: demos/elena-marsh/images
+# public_folder: images
+
+# ── CONTENT STRUCTURE ──────────────────────────────────────────
+collections:
+  - name: portfolio
+    label: Portfolio
+    files:
+
+      # ── Works + Site Images (all in one file) ────────────────
+      - name: content
+        label: Portfolio Content
+        file: works.json
+        # If inside a monorepo subfolder for testing:
+        # file: demos/elena-marsh/works.json
+        fields:
+
+          # Hero image (top section)
+          - label: Hero Image
+            name: hero_image
+            widget: image
+            required: false
+            hint: >
+              The large image shown at the top of the page.
+              Portrait or square orientation works best.
+
+          # Artist portrait (About section)
+          - label: Artist Photo
+            name: artist_pfp
+            widget: image
+            required: false
+            hint: >
+              Your portrait photo. Square or 3:4 portrait crop works best.
+
+          # Portfolio works (up to 10)
+          - label: Portfolio Works
+            name: works
+            widget: list
+            label_singular: Work
+            max: 10
+            minimize_collapsed: true
+            hint: >
+              Add up to 10 portfolio pieces. Drag rows to reorder them.
+              If an image is left empty, a placeholder illustration will show.
+            summary: "{{fields.title}} — {{fields.category}}"
+            fields:
+
+              - label: Image
+                name: image
+                widget: image
+                required: false
+                hint: Upload the artwork image (JPG, PNG or WebP).
+
+              - label: Title
+                name: title
+                widget: string
+                hint: "Name of the piece — e.g. Morning Monstera"
+
+              - label: Category
+                name: category
+                widget: string
+                hint: "e.g. Print design · Wedding stationery · Book cover · Editorial"
+
+              - label: Description
+                name: description
+                widget: text
+                hint: >
+                  Tell the story behind this piece. This appears in the
+                  lightbox when a visitor clicks the image.
+
+              - label: Medium
+                name: medium
+                widget: string
+                hint: "e.g. Gouache on paper · Watercolour · Digital"
+
+              - label: Year
+                name: year
+                widget: number
+                value_type: int
+                default: 2025
+                hint: Year the piece was created.
